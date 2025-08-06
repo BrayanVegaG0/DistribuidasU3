@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administrador</title>
+    <link rel="stylesheet" href="admin-style.css">
+</head>
+<body>
+    <h1>Panel de Administrador</h1>
+    <div id="adminSeating"></div>
+    <button onclick="releaseAll()">Liberar Todos</button>
+    <button onclick="resetSeats()">Resetear Asientos</button>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+        const adminSeating = document.getElementById('adminSeating');
+
+        // Mostrar el estado global de los asientos
+        socket.on('init', (seats) => {
+            adminSeating.innerHTML = '';
+            Object.entries(seats).forEach(([id, info]) => {
+                const div = document.createElement('div');
+                div.className = `seat ${info.status}`;
+                div.innerText = `${id} (${info.status})`;
+                adminSeating.appendChild(div);
+            });
+        });
+
+        // Función para liberar todos los asientos
+        function releaseAll() {
+            fetch('/admin/release-all').then(() => alert('Todos los asientos reservados han sido liberados.'));
+        }
+
+        // Función para resetear todos los asientos
+        function resetSeats() {
+            fetch('/admin/reset').then(() => alert('Todos los asientos han sido reseteados.'));
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+/* Estilo general */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    padding: 20px;
+    text-align: center;
+    background-color: #f7f7f7;
+}
+
+h1 {
+    margin-bottom: 15px;
+    color: #333;
+}
+
+/* Contenedor de asientos */
+#adminSeating {
+    display: grid;
+    grid-template-columns: repeat(10, 50px);
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+/* Estilo de los asientos */
+.seat {
+    width: 50px;
+    height: 50px;
+    background-color: lightgrey;
+    border-radius: 8px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: default;
+    position: relative;
+}
+
+.seat.available {
+    background-color: #28a745;
+    color: white;
+}
+
+.seat.reserved {
+    background-color: #ffc107;
+    color: black;
+}
+
+.seat.sold {
+    background-color: #dc3545;
+    color: white;
+}
+
+/* Botones */
+button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    margin: 10px 5px;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+button:nth-child(1) {
+    background-color: #ffc107;
+    color: black;
+}
+
+button:nth-child(1):hover {
+    background-color: #e0a800;
+}
+
+button:nth-child(2) {
+    background-color: #dc3545;
+    color: white;
+}
+
+button:nth-child(2):hover {
+    background-color: #c82333;
+}
